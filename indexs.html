@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Svadistha Coffee &amp; Tea Premix</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=DM+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html { height: 100%; }
+    body { height: 100%; margin: 0; }
+    * { box-sizing: border-box; }
+
+    .app-scroll {
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-body { font-family: 'DM Sans', Arial, sans-serif; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(0) scaleX(1); }
+      50% { opacity: 0.6; transform: translateY(-18px) scaleX(1.2); }
+      100% { opacity: 0; transform: translateY(-36px) scaleX(0.8); }
+    }
+
+    .anim-fade-up { animation: fadeUp 0.7s ease-out both; }
+    .anim-fade-up-d1 { animation: fadeUp 0.7s ease-out 0.1s both; }
+    .anim-fade-up-d2 { animation: fadeUp 0.7s ease-out 0.2s both; }
+    .anim-fade-up-d3 { animation: fadeUp 0.7s ease-out 0.3s both; }
+    .anim-fade-up-d4 { animation: fadeUp 0.7s ease-out 0.4s both; }
+    .anim-scale-in { animation: scaleIn 0.6s ease-out both; }
+    .anim-float { animation: float 3s ease-in-out infinite; }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #1a0e08 0%, #2d1810 30%, #4a2518 60%, #1a0e08 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 600px 400px at 20% 50%, rgba(139,90,43,0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 500px 300px at 80% 30%, rgba(180,120,60,0.1) 0%, transparent 70%);
+    }
+
+    .steam-line {
+      position: absolute;
+      width: 2px;
+      height: 20px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      filter: blur(2px);
+      animation: steamRise 2.5s ease-out infinite;
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, #c17f3e, #d4943f, #c17f3e);
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+      transition: all 0.3s ease;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(193,127,62,0.4);
+    }
+
+    .product-card {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+      transition: left 0.5s ease;
+    }
+    .product-card:hover::before { left: 100%; }
+    .product-card:hover { transform: translateY(-4px); }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #c17f3e, #d4943f);
+      border-radius: 2px;
+    }
+
+    .step-circle {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .cert-badge {
+      transition: all 0.3s ease;
+    }
+    .cert-badge:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 2px;
+      background: #c17f3e;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .form-input {
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .form-input:focus {
+      border-color: #c17f3e;
+      box-shadow: 0 0 0 3px rgba(193,127,62,0.15);
+    }
+
+    .coffee-cup-svg { filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
+
+    @media (max-width: 768px) {
+      .hero-content { padding-left: 1rem; padding-right: 1rem; }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="font-body" style="background:#0f0906;">
+  <div class="app-scroll" id="app-wrapper"><!-- NAVBAR -->
+   <nav id="navbar" style="background:rgba(26,14,8,0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(193,127,62,0.15);" class="fixed top-0 left-0 w-full z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+     <div class="flex items-center gap-2"><span style="color:#c17f3e;" class="text-2xl">☕</span> <span class="font-display font-bold text-lg" style="color:#f5e6d3;">Svadistha</span>
+     </div>
+     <div class="hidden md:flex items-center gap-6"><a href="#about" class="nav-link text-sm" style="color:#c4a882;">About</a> <a href="#products" class="nav-link text-sm" style="color:#c4a882;">Products</a> <a href="#how-to" class="nav-link text-sm" style="color:#c4a882;">How To</a> <a href="#enquiry" class="cta-btn px-4 py-2 rounded-full text-sm font-semibold" style="color:#1a0e08;">Order Now</a>
+     </div><button id="mobile-menu-btn" class="md:hidden" style="color:#c4a882;" aria-label="Toggle menu"> <i data-lucide="menu" style="width:24px;height:24px;"></i> </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 flex flex-col gap-3"><a href="#about" class="text-sm py-2 border-b" style="color:#c4a882; border-color:rgba(193,127,62,0.15);">About</a> <a href="#products" class="text-sm py-2 border-b" style="color:#c4a882; border-color:rgba(193,127,62,0.15);">Products</a> <a href="#how-to" class="text-sm py-2 border-b" style="color:#c4a882; border-color:rgba(193,127,62,0.15);">How To</a> <a href="#enquiry" class="cta-btn px-4 py-2 rounded-full text-sm font-semibold text-center" style="color:#1a0e08;">Order Now</a>
+    </div>
+   </nav><!-- HERO -->
+   <header class="hero-bg w-full" style="padding-top:80px;">
+    <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 flex flex-col md:flex-row items-center gap-8 md:gap-12 hero-content relative">
+     <div class="flex-1 z-10">
+      <div class="anim-fade-up"><span class="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase mb-4" style="background:rgba(193,127,62,0.15); color:#d4943f; border:1px solid rgba(193,127,62,0.25);">Premium Quality</span>
+      </div>
+      <h1 id="hero-title" class="font-display font-800 text-3xl md:text-5xl lg:text-6xl leading-tight mb-4 anim-fade-up-d1" style="color:#f5e6d3;">Svadistha Coffee &amp; Tea Premix</h1>
+      <p id="hero-subtitle" class="text-xl md:text-2xl font-display font-600 mb-4 anim-fade-up-d2" style="color:#d4943f;">Cafe-Style Tea &amp; Coffee in Seconds ☕</p>
+      <p id="hero-desc" class="text-base md:text-lg mb-6 leading-relaxed anim-fade-up-d3" style="color:#c4a882;">Premium instant premixes crafted for rich taste, convenience, and everyday enjoyment.</p>
+      <div class="flex flex-col gap-2 mb-8 anim-fade-up-d3" style="color:#c4a882;">
+       <div class="flex items-center gap-2">
+        <span style="color:#d4943f;">✔</span> Just Add Hot Water
+       </div>
+       <div class="flex items-center gap-2">
+        <span style="color:#d4943f;">✔</span> Ready in Seconds
+       </div>
+       <div class="flex items-center gap-2">
+        <span style="color:#d4943f;">✔</span> Perfect for Home, Office &amp; Travel
+       </div>
+      </div><a href="#enquiry" class="cta-btn inline-block px-8 py-4 rounded-full font-bold text-lg anim-fade-up-d4" style="color:#1a0e08;"> Order Now → </a>
+     </div>
+     <div class="flex-shrink-0 relative anim-scale-in"><!-- Decorative coffee cup illustration -->
+      <div class="relative anim-float">
+       <svg class="coffee-cup-svg" width="260" height="280" viewbox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg"><!-- Steam --> <path d="M100 80 Q105 60 95 40 Q90 25 100 10" stroke="rgba(212,148,63,0.3)" stroke-width="2" fill="none" stroke-linecap="round">
+         <animate attributename="d" values="M100 80 Q105 60 95 40 Q90 25 100 10;M100 80 Q92 58 102 38 Q108 22 98 8;M100 80 Q105 60 95 40 Q90 25 100 10" dur="3s" repeatcount="indefinite" />
+         <animate attributename="opacity" values="0.3;0.6;0.3" dur="3s" repeatcount="indefinite" />
+        </path> <path d="M130 75 Q138 50 128 30 Q122 15 132 2" stroke="rgba(212,148,63,0.25)" stroke-width="2" fill="none" stroke-linecap="round">
+         <animate attributename="d" values="M130 75 Q138 50 128 30 Q122 15 132 2;M130 75 Q124 48 134 28 Q140 12 130 0;M130 75 Q138 50 128 30 Q122 15 132 2" dur="3.5s" repeatcount="indefinite" />
+         <animate attributename="opacity" values="0.25;0.5;0.25" dur="3.5s" repeatcount="indefinite" />
+        </path> <path d="M160 82 Q165 62 158 45 Q152 30 160 15" stroke="rgba(212,148,63,0.2)" stroke-width="2" fill="none" stroke-linecap="round">
+         <animate attributename="d" values="M160 82 Q165 62 158 45 Q152 30 160 15;M160 82 Q155 60 162 42 Q168 28 158 12;M160 82 Q165 62 158 45 Q152 30 160 15" dur="2.8s" repeatcount="indefinite" />
+        </path> <!-- Saucer --> <ellipse cx="130" cy="250" rx="110" ry="20" fill="#2d1810" stroke="#4a2518" stroke-width="1.5" /> <ellipse cx="130" cy="247" rx="95" ry="14" fill="#3a1f12" /> <!-- Cup body --> <path d="M60 100 L70 230 Q130 260 190 230 L200 100 Z" fill="url(#cupGrad)" stroke="#6b3a1f" stroke-width="1" /> <!-- Cup rim --> <ellipse cx="130" cy="100" rx="72" ry="16" fill="#5a2d18" stroke="#7a4528" stroke-width="1" /> <ellipse cx="130" cy="98" rx="65" ry="12" fill="#3a1a0c" /> <!-- Coffee liquid --> <ellipse cx="130" cy="100" rx="60" ry="10" fill="#2a1508" opacity="0.9" /> <ellipse cx="125" cy="99" rx="30" ry="5" fill="rgba(193,127,62,0.15)" /> <!-- Handle --> <path d="M200 130 Q240 135 242 170 Q240 210 200 210" stroke="#6b3a1f" stroke-width="8" fill="none" stroke-linecap="round" /> <path d="M200 138 Q232 142 234 170 Q232 202 200 203" stroke="#4a2518" stroke-width="4" fill="none" stroke-linecap="round" /> <!-- Shine --> <path d="M85 120 L90 200" stroke="rgba(255,255,255,0.06)" stroke-width="12" stroke-linecap="round" /> <defs>
+         <lineargradient id="cupGrad" x1="60" y1="100" x2="200" y2="240" gradientunits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#5a2d18" />
+          <stop offset="50%" stop-color="#4a2518" />
+          <stop offset="100%" stop-color="#3a1a0c" />
+         </lineargradient>
+        </defs>
+       </svg><!-- Floating beans -->
+       <div class="absolute" style="top:20px; right:-10px; font-size:24px; animation: float 4s ease-in-out 0.5s infinite;">
+        ☕
+       </div>
+       <div class="absolute" style="bottom:40px; left:-15px; font-size:18px; animation: float 3.5s ease-in-out 1s infinite;">
+        ✨
+       </div>
+      </div>
+     </div>
+    </div>
+   </header><!-- ABOUT -->
+   <section id="about" class="w-full" style="background:#130c07;">
+    <div class="max-w-5xl mx-auto px-4 py-16 md:py-20">
+     <div class="text-center mb-10">
+      <h2 id="about-heading" class="font-display font-700 text-2xl md:text-4xl mb-3" style="color:#f5e6d3;">About Svadistha</h2>
+      <div class="section-divider mx-auto mb-6"></div>
+     </div>
+     <div class="flex flex-col md:flex-row gap-8 items-start">
+      <div class="flex-1">
+       <p id="about-text" class="text-base md:text-lg leading-relaxed mb-6" style="color:#c4a882;">Svadistha Venture Inc is dedicated to creating high-quality instant tea and coffee premixes that combine authentic taste with modern convenience. Our products are carefully developed to deliver rich flavour, smooth texture, and consistent quality in every cup.</p>
+       <p class="text-base leading-relaxed mb-6" style="color:#9a8570;">Whether you want a quick coffee at work or a comforting cup of chai at home, Svadistha premixes make it effortless.</p>
+      </div>
+      <div class="flex-1 grid grid-cols-2 gap-4">
+       <div class="rounded-xl p-5 text-center" style="background:rgba(193,127,62,0.08); border:1px solid rgba(193,127,62,0.15);"><span class="text-3xl block mb-2">🌿</span> <span class="text-sm font-semibold" style="color:#d4943f;">Premium Ingredients</span>
+       </div>
+       <div class="rounded-xl p-5 text-center" style="background:rgba(193,127,62,0.08); border:1px solid rgba(193,127,62,0.15);"><span class="text-3xl block mb-2">⚖️</span> <span class="text-sm font-semibold" style="color:#d4943f;">Balanced Taste</span>
+       </div>
+       <div class="rounded-xl p-5 text-center" style="background:rgba(193,127,62,0.08); border:1px solid rgba(193,127,62,0.15);"><span class="text-3xl block mb-2">⚡</span> <span class="text-sm font-semibold" style="color:#d4943f;">Easy Preparation</span>
+       </div>
+       <div class="rounded-xl p-5 text-center" style="background:rgba(193,127,62,0.08); border:1px solid rgba(193,127,62,0.15);"><span class="text-3xl block mb-2">✅</span> <span class="text-sm font-semibold" style="color:#d4943f;">Consistent Quality</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- PRODUCTS -->
+   <section id="products" class="w-full" style="background:#0f0906;">
+    <div class="max-w-5xl mx-auto px-4 py-16 md:py-20">
+     <div class="text-center mb-12">
+      <h2 class="font-display font-700 text-2xl md:text-4xl mb-3" style="color:#f5e6d3;">Our Products</h2>
+      <div class="section-divider mx-auto mb-4"></div>
+      <p class="text-base" style="color:#9a8570;">A wide variety of flavours crafted to suit every taste.</p>
+     </div><!-- Coffee Premix -->
+     <div class="mb-12">
+      <h3 class="font-display font-600 text-xl md:text-2xl mb-6 flex items-center gap-2" style="color:#d4943f;">☕ Coffee Premix Flavours</h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);"><span class="text-2xl block mb-2">☕</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Cappuccino</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);"><span class="text-2xl block mb-2">☕</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Cafe Latte</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);"><span class="text-2xl block mb-2">☕</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Mocha</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);"><span class="text-2xl block mb-2">☕</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Turkish Hazelnut</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);"><span class="text-2xl block mb-2">☕</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Vanilla</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);"><span class="text-2xl block mb-2">☕</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Caramel</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);"><span class="text-2xl block mb-2">🍫</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Dark Chocolate</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);"><span class="text-2xl block mb-2">🍫</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Belgian Chocolate</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);"><span class="text-2xl block mb-2">🍬</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Butterscotch</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);"><span class="text-2xl block mb-2">💚</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Cardamom</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);"><span class="text-2xl block mb-2">🌿</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Mint</span>
+       </div>
+      </div>
+     </div><!-- Tea Premix -->
+     <div>
+      <h3 class="font-display font-600 text-xl md:text-2xl mb-6 flex items-center gap-2" style="color:#d4943f;">🍵 Tea Premix Flavours</h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(76,140,80,0.06); border:1px solid rgba(76,140,80,0.15);"><span class="text-2xl block mb-2">🍵</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Masala Chai</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(76,140,80,0.06); border:1px solid rgba(76,140,80,0.15);"><span class="text-2xl block mb-2">🍵</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Elaichi Chai</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(76,140,80,0.06); border:1px solid rgba(76,140,80,0.15);"><span class="text-2xl block mb-2">🍵</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Adrak (Ginger) Chai</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(76,140,80,0.06); border:1px solid rgba(76,140,80,0.15);"><span class="text-2xl block mb-2">🍵</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Bombay Cutting Chai</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(76,140,80,0.06); border:1px solid rgba(76,140,80,0.15);"><span class="text-2xl block mb-2">🍵</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Gujarati Masala Chai</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(76,140,80,0.06); border:1px solid rgba(76,140,80,0.15);"><span class="text-2xl block mb-2">🍵</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Hyderabadi Masala Chai</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(76,140,80,0.06); border:1px solid rgba(76,140,80,0.15);"><span class="text-2xl block mb-2">🍵</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Parsi Chai</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(76,140,80,0.06); border:1px solid rgba(76,140,80,0.15);"><span class="text-2xl block mb-2">🍵</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Irani Chai</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(76,140,80,0.06); border:1px solid rgba(76,140,80,0.15);"><span class="text-2xl block mb-2">🌺</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Tulsi Chai</span>
+       </div>
+       <div class="product-card rounded-xl p-4 text-center" style="background:rgba(76,140,80,0.06); border:1px solid rgba(76,140,80,0.15);"><span class="text-2xl block mb-2">🧡</span> <span class="text-sm font-medium" style="color:#f5e6d3;">Kesar Chai</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- WHY CHOOSE -->
+   <section class="w-full" style="background:#130c07;">
+    <div class="max-w-5xl mx-auto px-4 py-16 md:py-20">
+     <div class="text-center mb-10">
+      <h2 class="font-display font-700 text-2xl md:text-4xl mb-3" style="color:#f5e6d3;">Why Choose Svadistha</h2>
+      <div class="section-divider mx-auto mb-6"></div>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="rounded-2xl p-6 text-center" style="background:linear-gradient(135deg, rgba(193,127,62,0.1), rgba(193,127,62,0.03)); border:1px solid rgba(193,127,62,0.15);">
+       <div class="text-4xl mb-4">
+        🏆
+       </div>
+       <h4 class="font-display font-600 text-lg mb-2" style="color:#f5e6d3;">Rich Cafe-Style Taste</h4>
+       <p class="text-sm" style="color:#9a8570;">Authentic flavours that rival your favourite cafe.</p>
+      </div>
+      <div class="rounded-2xl p-6 text-center" style="background:linear-gradient(135deg, rgba(193,127,62,0.1), rgba(193,127,62,0.03)); border:1px solid rgba(193,127,62,0.15);">
+       <div class="text-4xl mb-4">
+        ⚡
+       </div>
+       <h4 class="font-display font-600 text-lg mb-2" style="color:#f5e6d3;">Quick &amp; Easy</h4>
+       <p class="text-sm" style="color:#9a8570;">Just add hot water — ready in seconds.</p>
+      </div>
+      <div class="rounded-2xl p-6 text-center" style="background:linear-gradient(135deg, rgba(193,127,62,0.1), rgba(193,127,62,0.03)); border:1px solid rgba(193,127,62,0.15);">
+       <div class="text-4xl mb-4">
+        🎯
+       </div>
+       <h4 class="font-display font-600 text-lg mb-2" style="color:#f5e6d3;">Wide Variety</h4>
+       <p class="text-sm" style="color:#9a8570;">20+ flavours for every mood and preference.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- HOW TO PREPARE -->
+   <section id="how-to" class="w-full" style="background:#0f0906;">
+    <div class="max-w-5xl mx-auto px-4 py-16 md:py-20">
+     <div class="text-center mb-12">
+      <h2 class="font-display font-700 text-2xl md:text-4xl mb-3" style="color:#f5e6d3;">How To Prepare</h2>
+      <div class="section-divider mx-auto mb-4"></div>
+      <p class="text-base" style="color:#9a8570;">Your favourite beverage in just 4 simple steps.</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div class="text-center">
+       <div class="step-circle mx-auto mb-4" style="background:linear-gradient(135deg, #c17f3e, #d4943f); color:#1a0e08; font-size:1.25rem;">
+        1
+       </div>
+       <h4 class="font-display font-600 mb-2" style="color:#f5e6d3;">Add</h4>
+       <p class="text-sm" style="color:#9a8570;">Empty one sachet or scoop into your cup.</p>
+      </div>
+      <div class="text-center">
+       <div class="step-circle mx-auto mb-4" style="background:linear-gradient(135deg, #c17f3e, #d4943f); color:#1a0e08; font-size:1.25rem;">
+        2
+       </div>
+       <h4 class="font-display font-600 mb-2" style="color:#f5e6d3;">Pour</h4>
+       <p class="text-sm" style="color:#9a8570;">Add hot boiling water according to taste.</p>
+      </div>
+      <div class="text-center">
+       <div class="step-circle mx-auto mb-4" style="background:linear-gradient(135deg, #c17f3e, #d4943f); color:#1a0e08; font-size:1.25rem;">
+        3
+       </div>
+       <h4 class="font-display font-600 mb-2" style="color:#f5e6d3;">Stir</h4>
+       <p class="text-sm" style="color:#9a8570;">Stir slowly until fully dissolved.</p>
+      </div>
+      <div class="text-center">
+       <div class="step-circle mx-auto mb-4" style="background:linear-gradient(135deg, #c17f3e, #d4943f); color:#1a0e08; font-size:1.25rem;">
+        4
+       </div>
+       <h4 class="font-display font-600 mb-2" style="color:#f5e6d3;">Enjoy</h4>
+       <p class="text-sm" style="color:#9a8570;">Relax and savour your delicious drink.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- CERTIFICATIONS -->
+   <section class="w-full" style="background:#130c07;">
+    <div class="max-w-5xl mx-auto px-4 py-16 md:py-20">
+     <div class="text-center mb-10">
+      <h2 class="font-display font-700 text-2xl md:text-4xl mb-3" style="color:#f5e6d3;">Certifications &amp; Trust</h2>
+      <div class="section-divider mx-auto mb-6"></div>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="cert-badge rounded-xl p-5 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);">
+       <div class="text-3xl mb-2">
+        🛡️
+       </div><span class="text-sm font-semibold" style="color:#d4943f;">FSSAI Licensed</span>
+      </div>
+      <div class="cert-badge rounded-xl p-5 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);">
+       <div class="text-3xl mb-2">
+        🏅
+       </div><span class="text-sm font-semibold" style="color:#d4943f;">ISO Certified</span>
+      </div>
+      <div class="cert-badge rounded-xl p-5 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);">
+       <div class="text-3xl mb-2">
+        🇮🇳
+       </div><span class="text-sm font-semibold" style="color:#d4943f;">Start-Up India</span>
+      </div>
+      <div class="cert-badge rounded-xl p-5 text-center" style="background:rgba(193,127,62,0.06); border:1px solid rgba(193,127,62,0.12);">
+       <div class="text-3xl mb-2">
+        ⭐
+       </div><span class="text-sm font-semibold" style="color:#d4943f;">Premium Quality</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- BULK ORDERS -->
+   <section class="w-full" style="background:#0f0906;">
+    <div class="max-w-5xl mx-auto px-4 py-16 md:py-20">
+     <div class="text-center mb-10">
+      <h2 class="font-display font-700 text-2xl md:text-4xl mb-3" style="color:#f5e6d3;">Bulk Orders &amp; Business</h2>
+      <div class="section-divider mx-auto mb-6"></div>
+      <p class="text-base mb-8" style="color:#9a8570;">We supply products for businesses of all sizes.</p>
+     </div>
+     <div class="flex flex-wrap justify-center gap-4"><span class="px-5 py-2 rounded-full text-sm font-medium" style="background:rgba(193,127,62,0.1); color:#d4943f; border:1px solid rgba(193,127,62,0.2);">🏢 Offices</span> <span class="px-5 py-2 rounded-full text-sm font-medium" style="background:rgba(193,127,62,0.1); color:#d4943f; border:1px solid rgba(193,127,62,0.2);">☕ Cafes</span> <span class="px-5 py-2 rounded-full text-sm font-medium" style="background:rgba(193,127,62,0.1); color:#d4943f; border:1px solid rgba(193,127,62,0.2);">🏨 Hotels</span> <span class="px-5 py-2 rounded-full text-sm font-medium" style="background:rgba(193,127,62,0.1); color:#d4943f; border:1px solid rgba(193,127,62,0.2);">🔄 Resellers</span> <span class="px-5 py-2 rounded-full text-sm font-medium" style="background:rgba(193,127,62,0.1); color:#d4943f; border:1px solid rgba(193,127,62,0.2);">📦 Distributors</span>
+     </div>
+    </div>
+   </section><!-- ENQUIRY FORM -->
+   <section id="enquiry" class="w-full" style="background:#130c07;">
+    <div class="max-w-3xl mx-auto px-4 py-16 md:py-20">
+     <div class="text-center mb-10">
+      <h2 class="font-display font-700 text-2xl md:text-4xl mb-3" style="color:#f5e6d3;">Order / Enquiry</h2>
+      <div class="section-divider mx-auto mb-4"></div>
+      <p class="text-base" style="color:#9a8570;">Fill in your details and we'll get back to you shortly.</p>
+     </div>
+     <form id="enquiry-form" class="rounded-2xl p-6 md:p-8 space-y-5" style="background:rgba(193,127,62,0.04); border:1px solid rgba(193,127,62,0.15);">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+       <div><label for="f-name" class="block text-sm font-medium mb-1" style="color:#c4a882;">Name *</label> <input type="text" id="f-name" required class="form-input w-full rounded-lg px-4 py-3 text-sm outline-none" style="background:rgba(15,9,6,0.8); border:1px solid rgba(193,127,62,0.2); color:#f5e6d3;" placeholder="Your full name">
+       </div>
+       <div><label for="f-phone" class="block text-sm font-medium mb-1" style="color:#c4a882;">Phone Number *</label> <input type="tel" id="f-phone" required class="form-input w-full rounded-lg px-4 py-3 text-sm outline-none" style="background:rgba(15,9,6,0.8); border:1px solid rgba(193,127,62,0.2); color:#f5e6d3;" placeholder="+91 XXXXX XXXXX">
+       </div>
+      </div>
+      <div><label for="f-city" class="block text-sm font-medium mb-1" style="color:#c4a882;">City *</label> <input type="text" id="f-city" required class="form-input w-full rounded-lg px-4 py-3 text-sm outline-none" style="background:rgba(15,9,6,0.8); border:1px solid rgba(193,127,62,0.2); color:#f5e6d3;" placeholder="Your city">
+      </div>
+      <div><label for="f-interest" class="block text-sm font-medium mb-1" style="color:#c4a882;">Product Interest *</label> <select id="f-interest" required class="form-input w-full rounded-lg px-4 py-3 text-sm outline-none" style="background:rgba(15,9,6,0.8); border:1px solid rgba(193,127,62,0.2); color:#f5e6d3;"> <option value="">Select option</option> <option value="coffee">Coffee Premix</option> <option value="tea">Tea Premix</option> <option value="both">Both</option> </select>
+      </div>
+      <div><label for="f-flavour" class="block text-sm font-medium mb-1" style="color:#c4a882;">Flavour Selection</label> <input type="text" id="f-flavour" class="form-input w-full rounded-lg px-4 py-3 text-sm outline-none" style="background:rgba(15,9,6,0.8); border:1px solid rgba(193,127,62,0.2); color:#f5e6d3;" placeholder="e.g. Cappuccino, Masala Chai">
+      </div>
+      <div><label for="f-qty" class="block text-sm font-medium mb-1" style="color:#c4a882;">Quantity Requirement</label> <input type="text" id="f-qty" class="form-input w-full rounded-lg px-4 py-3 text-sm outline-none" style="background:rgba(15,9,6,0.8); border:1px solid rgba(193,127,62,0.2); color:#f5e6d3;" placeholder="e.g. 50 sachets, 1 kg">
+      </div>
+      <div><label for="f-msg" class="block text-sm font-medium mb-1" style="color:#c4a882;">Message</label> <textarea id="f-msg" rows="3" class="form-input w-full rounded-lg px-4 py-3 text-sm outline-none resize-none" style="background:rgba(15,9,6,0.8); border:1px solid rgba(193,127,62,0.2); color:#f5e6d3;" placeholder="Any additional details..."></textarea>
+      </div><button type="submit" id="submit-btn" class="cta-btn w-full py-4 rounded-xl font-bold text-lg" style="color:#1a0e08;"> Submit Enquiry → </button>
+      <div id="form-status" class="text-center text-sm hidden" style="color:#4c8c50;"></div>
+     </form>
+    </div>
+   </section><!-- CONTACT / FOOTER -->
+   <footer class="w-full" style="background:#0a0604; border-top:1px solid rgba(193,127,62,0.1);">
+    <div class="max-w-5xl mx-auto px-4 py-12">
+     <div class="flex flex-col md:flex-row justify-between items-start gap-8">
+      <div>
+       <div class="flex items-center gap-2 mb-4"><span style="color:#c17f3e;" class="text-2xl">☕</span> <span class="font-display font-bold text-xl" style="color:#f5e6d3;">Svadistha Venture Inc</span>
+       </div>
+       <p class="text-sm leading-relaxed" style="color:#9a8570;">Crafting premium instant tea &amp; coffee premixes for everyday enjoyment.</p>
+      </div>
+      <div class="text-sm" style="color:#9a8570;">
+       <div class="flex items-start gap-2 mb-3"><i data-lucide="map-pin" style="width:16px;height:16px;color:#c17f3e;flex-shrink:0;margin-top:2px;"></i> <span id="contact-address">DC-5, Plot No. 665, Gandhidham<br>
+         Kutch – 370201</span>
+       </div>
+       <div class="flex items-center gap-2"><i data-lucide="phone" style="width:16px;height:16px;color:#c17f3e;flex-shrink:0;"></i> <span id="contact-phone">+91 9979855660</span>
+       </div>
+      </div>
+     </div>
+     <div class="mt-8 pt-6 text-center text-xs" style="border-top:1px solid rgba(193,127,62,0.08); color:#6b5a48;">
+      © 2025 Svadistha Venture Inc. All rights reserved.
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+  // Default config
+  const defaultConfig = {
+    hero_title: 'Svadistha Coffee & Tea Premix',
+    hero_subtitle: 'Cafe-Style Tea & Coffee in Seconds ☕',
+    hero_description: 'Premium instant premixes crafted for rich taste, convenience, and everyday enjoyment.',
+    about_heading: 'About Svadistha',
+    about_text: 'Svadistha Venture Inc is dedicated to creating high-quality instant tea and coffee premixes that combine authentic taste with modern convenience. Our products are carefully developed to deliver rich flavour, smooth texture, and consistent quality in every cup.',
+    contact_address: 'DC-5, Plot No. 665, Gandhidham\nKutch – 370201',
+    contact_phone: '+91 9979855660',
+    background_color: '#0f0906',
+    surface_color: '#130c07',
+    text_color: '#f5e6d3',
+    accent_color: '#c17f3e',
+    muted_color: '#9a8570',
+    font_family: 'Playfair Display',
+    font_size: 16
+  };
+
+  function applyConfig(config) {
+    const el = (id) => document.getElementById(id);
+
+    // Text content
+    el('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+    el('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+    el('hero-desc').textContent = config.hero_description || defaultConfig.hero_description;
+    el('about-heading').textContent = config.about_heading || defaultConfig.about_heading;
+    el('about-text').textContent = config.about_text || defaultConfig.about_text;
+
+    const addr = (config.contact_address || defaultConfig.contact_address).replace(/\n/g, '<br>');
+    el('contact-address').innerHTML = addr;
+    el('contact-phone').textContent = config.contact_phone || defaultConfig.contact_phone;
+
+    // Colors
+    const bg = config.background_color || defaultConfig.background_color;
+    const surface = config.surface_color || defaultConfig.surface_color;
+    const text = config.text_color || defaultConfig.text_color;
+    const accent = config.accent_color || defaultConfig.accent_color;
+    const muted = config.muted_color || defaultConfig.muted_color;
+
+    document.body.style.background = bg;
+
+    // Apply to sections - alternate bg/surface
+    document.querySelectorAll('section').forEach((sec, i) => {
+      sec.style.background = i % 2 === 0 ? surface : bg;
+    });
+
+    // Font
+    const ff = config.font_family || defaultConfig.font_family;
+    document.querySelectorAll('.font-display').forEach(el => {
+      el.style.fontFamily = `${ff}, Georgia, serif`;
+    });
+
+    const baseSize = config.font_size || defaultConfig.font_size;
+    document.querySelectorAll('h1').forEach(h => h.style.fontSize = `${baseSize * 2.8}px`);
+    document.querySelectorAll('h2').forEach(h => h.style.fontSize = `${baseSize * 2}px`);
+    document.querySelectorAll('h3').forEach(h => h.style.fontSize = `${baseSize * 1.4}px`);
+    document.querySelectorAll('h4').forEach(h => h.style.fontSize = `${baseSize * 1.1}px`);
+    document.querySelectorAll('p, label, span, a, option, textarea, input').forEach(el => {
+      if (!el.closest('h1, h2, h3, h4')) {
+        // keep relative sizing for small text
+      }
+    });
+  }
+
+  // Element SDK init
+  if (window.elementSdk) {
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+        applyConfig(config);
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+          { get: () => config.muted_color || defaultConfig.muted_color, set: (v) => { config.muted_color = v; window.elementSdk.setConfig({ muted_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['hero_title', config.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+        ['hero_description', config.hero_description || defaultConfig.hero_description],
+        ['about_heading', config.about_heading || defaultConfig.about_heading],
+        ['about_text', config.about_text || defaultConfig.about_text],
+        ['contact_address', config.contact_address || defaultConfig.contact_address],
+        ['contact_phone', config.contact_phone || defaultConfig.contact_phone]
+      ])
+    });
+  }
+
+  // Mobile menu toggle
+  document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('hidden');
+  });
+  // Close mobile menu on link click
+  document.querySelectorAll('#mobile-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    });
+  });
+
+  // Form handling
+  document.getElementById('enquiry-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const status = document.getElementById('form-status');
+
+    btn.textContent = 'Submitting...';
+    btn.style.opacity = '0.6';
+    btn.disabled = true;
+
+    // Simulate submission
+    setTimeout(() => {
+      btn.textContent = 'Submit Enquiry →';
+      btn.style.opacity = '1';
+      btn.disabled = false;
+
+      status.textContent = '✅ Thank you! Your enquiry has been submitted. We will contact you shortly.';
+      status.classList.remove('hidden');
+
+      e.target.reset();
+
+      setTimeout(() => {
+        status.classList.add('hidden');
+      }, 5000);
+    }, 1500);
+  });
+
+  // Init Lucide icons
+  lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dd31ffa45c685f6',t:'MTc3MzY1NzQ3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
